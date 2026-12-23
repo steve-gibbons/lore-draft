@@ -109,7 +109,7 @@ agent, clone and point it at the top-level directory - see [`DEVELOPMENT.md`](DE
 
 2. **Put on a reviewer "hat"** - adopt a domain lens and evaluate LORE. In an agent with this repo
    open, type `hat P1` (or run `python3 TOOLS/lore_prompt.py P1-SEC-THREATMODEL`). `hat list` shows
-   all six lenses.
+   all seven lenses.
 
 3. **Read the honest self-critique** - [`KNOWN-FINDINGS.md`](KNOWN-FINDINGS.md).
    A governance system that publishes its own weaknesses before you find them is either confident or

@@ -59,3 +59,12 @@ Key questions:
 - Does LORE remain legible and trustworthy across decades / generations of maintainers?
 - Does it resist capture and preserve accountability at civilizational scale?
 - Are its agent-ethics assumptions sound over the long horizon?
+
+### LENS: P7-POLITICAL-ECONOMY
+Lens: Political economy / power and the common good - grounded in the public work of Robert Reich
+(political economy, inequality, concentrated economic power, labor, the common good).
+Focus: who gains and who bears the cost, capture by concentrated wealth or institutions, rules that favor incumbents, democratic accountability, the people who do the work.
+Key questions:
+- Who gains power or advantage under LORE's authority and promotion model, and who bears its costs (maintainers, contributors, users)?
+- Could concentrated economic or institutional power capture the corpus, its registries, its signers or its stewards, and would anyone be able to see it happening?
+- Can the public, workers and less-resourced adopters use, inspect and contest LORE, or only well-funded operators?

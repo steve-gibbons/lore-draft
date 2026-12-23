@@ -58,6 +58,14 @@ wave_1:
     key_questions:
       - "Does LORE remain legible and trustworthy across decades / generations of maintainers?"
       - "Does it resist capture and preserve accountability at civilizational scale?"
+  - id: P7-POLITICAL-ECONOMY
+    seat: "Political Economy · Power & the Common Good"
+    lens: "grounded in the public work of Robert Reich (political economy, inequality, concentrated power)"
+    added: "2026-12-23, on author instruction; candidate like the rest of this roster"
+    key_questions:
+      - "Who gains power or advantage under LORE's authority and promotion model, and who bears its costs?"
+      - "Could concentrated economic or institutional power capture the corpus, registries, signers or stewards, unseen?"
+      - "Can the public, workers and less-resourced adopters use, inspect and contest LORE, or only well-funded operators?"
 
 wave_2_deferred:
   - "Legal / Compliance / Records-Management (evidence, authority, retention, provenance)"
@@ -66,8 +74,9 @@ wave_2_deferred:
   - "Data Architecture (Act-vs-State, event sourcing, persistence)"
 
 coverage_note: >
-  Wave-1 emphasizes security (three seats), plus agent-applicability, ontology, and a
-  long-horizon lens. Interoperability and the data model are known wave-1 gaps, deferred to wave-2.
+  Wave-1 emphasizes security (three seats), plus agent-applicability, ontology, a
+  long-horizon lens, and a political-economy lens (P7, added 2026-12-23; it overlaps the
+  long-horizon lens on capture and does not replace the wave-2 standards/OSS-governance seat). Interoperability and the data model are known wave-1 gaps, deferred to wave-2.
 
 links:
   - EVALUATOR-PROMPT.template.md
