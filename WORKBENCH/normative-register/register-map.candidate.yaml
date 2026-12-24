@@ -1,0 +1,1328 @@
+# Normative register mapping - status: candidate (agent-curated; the author rules on every line).
+# Read by TOOLS/lore_register.py. Each entry is keyed by the hash of one extracted statement;
+# edit the statement and its key changes, so --check flags it for re-triage.
+# class: rule | restatement (same_as names the primary rule id) | description | principle | candidate-text
+# points: enforcement point ids (catalogue in TOOLS/lore_register.py). fixtures: name@check.
+# coverage: partial when the point covers only part of the rule.
+id: REGISTER-MAP-001
+type: artifact-record
+status: candidate
+title: "LORE normative register mapping"
+provenance:
+  created_by: "agent (Claude), at the author's request, 2026-12-24"
+entries:
+  - key: "05d3673d7448"
+    file: "SPEC/v0.5.0.md"
+    text: "LORE MUST preserve trustworthy continuity of context across human and machine boundaries."
+    class: principle
+    note: "purpose statement"
+  - key: "abe7df22e1f8"
+    file: "SPEC/v0.5.0.md"
+    text: "Validator conformance — what a conforming validator MUST check."
+    class: description
+    note: "scope list"
+  - key: "3af09fac8638"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string): Stable unique identifier within the corpus"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "cf50fb58e4fa"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): Record type constant (e.g. `\"artifact-record\"`)"
+    class: rule
+    id: "S-2.1-type-required"
+    probes: [bare-record]
+    note: "no check requires type; an untyped record skips every per-kind check"
+  - key: "84099e882e1f"
+    file: "SPEC/v0.5.0.md"
+    text: "field `title` is required (string): Human-readable label"
+    class: rule
+    id: "S-2.1-title-required"
+    probes: [bare-record]
+    note: "no check requires title"
+  - key: "5a7ee2c94a2d"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum — see §4.1"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "4ca676b6804a"
+    file: "SPEC/v0.5.0.md"
+    text: "- An OBJECT MUST NOT carry implicit authority by virtue of its existence or name."
+    class: rule
+    id: "S-2.1-no-implicit-authority"
+    note: "design property; nothing represents implied authority, so nothing can test it (invariant 10)"
+  - key: "acbfaef81348"
+    file: "SPEC/v0.5.0.md"
+    text: "A system MUST NOT silently transform a reference into the referent without preserving the reference wrapper."
+    class: rule
+    id: "S-2.2-ref-wrapper-kept"
+    note: "no resolver exists in this tree, so there is nothing to test"
+  - key: "1c1c19c43f23"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string): Identifier of this ref record"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "48a07c9ff119"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): `\"object-ref\"`"
+    class: restatement
+    same_as: "S-2.1-type-required"
+  - key: "8b0e3d35153a"
+    file: "SPEC/v0.5.0.md"
+    text: "field `target_id` is required (string): ID of the referenced object"
+    class: rule
+    id: "S-2.2-target-id-required"
+    points: [check-4, check-7]
+    probes: [objref-no-target]
+  - key: "0c82b513ce77"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "bc98489309b9"
+    file: "SPEC/v0.5.0.md"
+    text: "- `target_id` MUST be a non-empty string."
+    class: rule
+    id: "S-2.2-target-id-nonempty"
+    points: [check-7]
+    probes: [objref-empty-target]
+  - key: "586ca9f87853"
+    file: "SPEC/v0.5.0.md"
+    text: "If not present locally, a warning MUST be emitted."
+    class: rule
+    id: "S-2.2-unresolved-warning"
+    points: [check-7]
+    coverage: partial
+    note: "Check 7 ignores `resolved` and looks in ~/.lore/objects, not the corpus; it warns only when a local workbench exists. SPEC cites collect_corpus_ids(), which does not exist; its line numbers are stale"
+  - key: "c63891d320f4"
+    file: "SPEC/v0.5.0.md"
+    text: "- References MUST NOT expand authority."
+    class: rule
+    id: "S-2.2-refs-no-authority"
+    note: "not represented"
+  - key: "313fd93e60f7"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string)"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "ee157dcf687c"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): `\"assertion-record\"` (schema: deferred)"
+    class: rule
+    id: "S-2.3-type-assertion-record"
+    probes: [unknown-kind]
+    note: "SPEC Part II names this kind differently from the validator's canonical kernel (DECISION-ONTOLOGY-CANONICAL-KERNEL); a record typed this way gets no Check 4 at all (kernel kind: assertion)"
+  - key: "e25865c63086"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "adb3a96a49a2"
+    file: "SPEC/v0.5.0.md"
+    text: "field `issuer` is required (string): Who made this claim"
+    class: rule
+    id: "S-2.3-issuer-required"
+    probes: [assertion-no-issuer]
+    note: "validator requires only `claim` on an assertion"
+  - key: "aae2b51757cd"
+    file: "SPEC/v0.5.0.md"
+    text: "field `subject` is required (string): What the claim is about"
+    class: rule
+    id: "S-2.3-subject-required"
+    probes: [assertion-no-issuer]
+    note: "validator requires only `claim` on an assertion"
+  - key: "ad601138e9c6"
+    file: "SPEC/v0.5.0.md"
+    text: "field `claim` is required (string): The claim itself"
+    class: rule
+    id: "S-2.3-claim-required"
+    points: [check-4]
+    probes: [assertion-no-claim]
+  - key: "eb21b5da4703"
+    file: "SPEC/v0.5.0.md"
+    text: "- A system MUST NOT treat an assertion as fact merely because it exists or is well-formatted."
+    class: rule
+    id: "S-2.3-assertion-not-fact"
+    points: [check-4]
+    fixtures: ["neg_07_assertion_claims_truth.yaml@4", "neg_23_assertion_wrong_status.yaml@4"]
+    coverage: partial
+    note: "the representable half (an assertion cannot hold an author-only status) is enforced; how a consumer treats it is not"
+  - key: "c358071d1ffc"
+    file: "SPEC/v0.5.0.md"
+    text: "- Conflicting assertions MUST be preserved, not silently resolved."
+    class: rule
+    id: "S-2.3-conflicts-preserved"
+    note: "no representation of conflict between assertions"
+  - key: "04403b79eaf0"
+    file: "SPEC/v0.5.0.md"
+    text: "- An assertion's lifecycle (superseded, withdrawn) MUST be tracked, not deleted."
+    class: rule
+    id: "S-2.3-lifecycle-not-deleted"
+    probes: [event-deleted]
+    note: "`deleted` is a reachable status for every kind"
+  - key: "90dc7a70c381"
+    file: "SPEC/v0.5.0.md"
+    text: "- AI-generated assertions MUST be distinguishable from human-authored assertions."
+    class: rule
+    id: "S-2.3-ai-distinguishable"
+    note: "nothing ties authorship to a field the validator reads"
+  - key: "ac12fb68135b"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string)"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "4f791223db65"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): `\"evidence-record\"` (schema: deferred)"
+    class: rule
+    id: "S-2.4-type-evidence-record"
+    probes: [unknown-kind]
+    note: "SPEC Part II names this kind differently from the validator's canonical kernel (DECISION-ONTOLOGY-CANONICAL-KERNEL); a record typed this way gets no Check 4 at all (kernel kind: assertion, subkind evidence)"
+  - key: "3bbd818a7ba4"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "a0bd1aeaa313"
+    file: "SPEC/v0.5.0.md"
+    text: "field `source` is required (string): Origin of this evidence"
+    class: rule
+    id: "S-2.4-source-required"
+    points: [check-4]
+    fixtures: ["neg_08_evidence_missing_context.yaml@4"]
+    note: "enforced for assertion/evidence only"
+  - key: "6bdf6e145c1c"
+    file: "SPEC/v0.5.0.md"
+    text: "- Evidence MUST carry provenance sufficient to answer: why was this considered trustworthy when it was used? `[V-9 §22"
+    class: rule
+    id: "S-2.4-evidence-provenance"
+    points: [check-4]
+    fixtures: ["neg_08_evidence_missing_context.yaml@4"]
+    coverage: partial
+    note: "source/method/collected are required; \"sufficient to answer why it was trusted\" is not testable"
+  - key: "17c7a93b3962"
+    file: "SPEC/v0.5.0.md"
+    text: "- Raw evidence files in `INTAKE/raw/` MUST be recorded in `INTAKE/RAW-MANIFEST.sha256` and MUST NOT be modified after re"
+    class: rule
+    id: "S-2.4-raw-manifest"
+    points: [check-6, ci-validate]
+    note: "Check 6 runs on the real tree in CI; no negative test in this tree, and the public INTAKE/raw holds only a README, so it passes vacuously here"
+  - key: "6ea59821e9cd"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string)"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "b320efe07108"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): `\"authority-record\"` (schema: deferred)"
+    class: rule
+    id: "S-2.5-type-authority-record"
+    probes: [unknown-kind]
+    note: "SPEC Part II names this kind differently from the validator's canonical kernel (DECISION-ONTOLOGY-CANONICAL-KERNEL); a record typed this way gets no Check 4 at all (kernel kind: authority)"
+  - key: "cb8ce5ca8907"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "dfddfd3f78ef"
+    file: "SPEC/v0.5.0.md"
+    text: "field `issuer` is required (string): Who granted this authority"
+    class: rule
+    id: "S-2.5-issuer-required"
+    points: [check-4]
+    fixtures: ["neg_21_authority_missing_subject.yaml@4"]
+    note: "same required-field loop as subject"
+  - key: "b5d90114e641"
+    file: "SPEC/v0.5.0.md"
+    text: "field `subject` is required (string): Who holds this authority"
+    class: rule
+    id: "S-2.5-subject-required"
+    points: [check-4]
+    fixtures: ["neg_21_authority_missing_subject.yaml@4"]
+  - key: "5f7d6638a160"
+    file: "SPEC/v0.5.0.md"
+    text: "field `scope` is required (string): What domain/resource it covers"
+    class: rule
+    id: "S-2.5-scope-required"
+    points: [check-4]
+    fixtures: ["neg_21_authority_missing_subject.yaml@4"]
+    note: "same required-field loop as subject"
+  - key: "3e8d7f587e49"
+    file: "SPEC/v0.5.0.md"
+    text: "- Author-only corpus status values (`accepted`, `normative`, `canonical`, `verified`, `released`, `superseded`, `deleted"
+    class: rule
+    id: "S-2.5-author-only-bound"
+    points: [check-2, ci-author-sig]
+    fixtures: ["neg_02_agent_emitted_author_status.yaml@2", "neg_06_unregistered_signer_forgery.yaml@2"]
+    probes: [preseed-only, foreign-asc, envelope-accepted]
+    note: "CI crypto gate scans only .yaml/.yml/.json, so accepted .md records are never verified; aimed at META-CONTEXT, Check 2 rejects 2 records the CI gate accepts (sibling .asc vs declared signature)"
+  - key: "ed8c888dd23c"
+    file: "SPEC/v0.5.0.md"
+    text: "- An authority record MUST NOT be emitted by an agent without a `delegated:agent` key registered in `trusted-signers.txt"
+    class: rule
+    id: "S-2.5-no-agent-authority"
+    note: "Check 2 covers author-only statuses only; an agent may write an authority record at candidate"
+  - key: "791a4106fc33"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string)"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "73cb65dd125a"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): `\"capability-record\"` (schema: deferred)"
+    class: rule
+    id: "S-2.6-type-capability-record"
+    probes: [unknown-kind]
+    note: "SPEC Part II names this kind differently from the validator's canonical kernel (DECISION-ONTOLOGY-CANONICAL-KERNEL); a record typed this way gets no Check 4 at all (kernel kind: capability)"
+  - key: "459513d84257"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "64f33605100e"
+    file: "SPEC/v0.5.0.md"
+    text: "field `issuer` is required (string): Authority that issued this capability"
+    class: rule
+    id: "S-2.6-issuer-required"
+    points: [check-4]
+    fixtures: ["neg_20_capability_no_expiration_issuer.yaml@4"]
+  - key: "ff4a0644bf74"
+    file: "SPEC/v0.5.0.md"
+    text: "field `subject` is required (string): Entity that holds it"
+    class: rule
+    id: "S-2.6-subject-required"
+    note: "validator requires `holder`, not `subject`: SPEC and validator name the field differently"
+  - key: "f8eab5dffce1"
+    file: "SPEC/v0.5.0.md"
+    text: "field `action` is required (string): Permitted action (e.g. `read`, `modify`)"
+    class: rule
+    id: "S-2.6-action-required"
+    points: [check-4]
+    fixtures: ["neg_10_capability_no_scope.yaml@4"]
+    note: "same required-field loop as scope"
+  - key: "64096b46de6f"
+    file: "SPEC/v0.5.0.md"
+    text: "field `target` is required (string): Resource or scope it applies to"
+    class: rule
+    id: "S-2.6-target-required"
+    note: "validator requires `scope`, not `target`"
+  - key: "c913e9960188"
+    file: "SPEC/v0.5.0.md"
+    text: "A delegated capability MUST NOT exceed the scope of its parent."
+    class: rule
+    id: "S-2.6-delegation-ceiling"
+    probes: [capability-wider]
+    note: "no parent link is represented, so no ceiling can be checked"
+  - key: "fa6825be80e3"
+    file: "SPEC/v0.5.0.md"
+    text: "- Capabilities MUST have explicit scope."
+    class: rule
+    id: "S-2.6-explicit-scope"
+    points: [check-4]
+    fixtures: ["neg_10_capability_no_scope.yaml@4"]
+    note: "explicit, not bounded: `scope: \"*\"` passes"
+  - key: "cd4eb48a5a4b"
+    file: "SPEC/v0.5.0.md"
+    text: "- Capabilities MUST NOT exceed their parent."
+    class: restatement
+    same_as: "S-2.6-delegation-ceiling"
+  - key: "0d10840fc3e4"
+    file: "SPEC/v0.5.0.md"
+    text: "- Delegation MUST preserve original authority, scope, constraints, expiration, and provenance."
+    class: rule
+    id: "S-2.6-delegation-preserves"
+    note: "no delegation chain is represented"
+  - key: "4c98acd50770"
+    file: "SPEC/v0.5.0.md"
+    text: "- Break-glass capabilities (emergency access) MUST be pre-issued, time-bounded, auditable, and revocable."
+    class: rule
+    id: "S-2.6-break-glass-bounded"
+    points: [check-4]
+    coverage: partial
+    note: "break-glass-record requires actor/reason/scope; time bound and revocation are not required (SPEC G-07)"
+  - key: "f538d4cf1f67"
+    file: "SPEC/v0.5.0.md"
+    text: "They MUST NOT become permanent."
+    class: rule
+    id: "S-2.6-break-glass-not-permanent"
+    note: "no expiry is required"
+  - key: "234f37037cad"
+    file: "SPEC/v0.5.0.md"
+    text: "field `id` is required (string)"
+    class: restatement
+    same_as: "S-3.1-id-required"
+  - key: "c0ffe127c2e8"
+    file: "SPEC/v0.5.0.md"
+    text: "field `type` is required (string): `\"event-record\"` (schema: deferred)"
+    class: rule
+    id: "S-2.7-type-event-record"
+    probes: [unknown-kind]
+    note: "SPEC Part II names this kind differently from the validator's canonical kernel (DECISION-ONTOLOGY-CANONICAL-KERNEL); a record typed this way gets no Check 4 at all (kernel kind: act, subkind event)"
+  - key: "62b67ab0bffb"
+    file: "SPEC/v0.5.0.md"
+    text: "field `status` is required (string): From closed enum"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "bba0eecebaaa"
+    file: "SPEC/v0.5.0.md"
+    text: "field `event_type` is required (string): e.g. `created`, `delegated`, `revoked`, `superseded`"
+    class: rule
+    id: "S-2.7-event-type-required"
+    note: "act/event requires actor, action, trigger; event_type is not checked"
+  - key: "36bf68e82d30"
+    file: "SPEC/v0.5.0.md"
+    text: "field `subject` is required (string): What changed"
+    class: rule
+    id: "S-2.7-subject-required"
+    note: "not checked on act/event"
+  - key: "b39f7bbe213a"
+    file: "SPEC/v0.5.0.md"
+    text: "field `actor` is required (string): Who caused the change"
+    class: rule
+    id: "S-2.7-actor-required"
+    points: [check-4]
+    fixtures: ["neg_11_event_missing_actor.yaml@4"]
+  - key: "21e59093fb86"
+    file: "SPEC/v0.5.0.md"
+    text: "field `occurred_at` is required (string): ISO-8601 timestamp"
+    class: rule
+    id: "S-2.7-occurred-at-required"
+    note: "not checked on act/event"
+  - key: "c2becb06e500"
+    file: "SPEC/v0.5.0.md"
+    text: "- Events MUST NOT be deleted."
+    class: rule
+    id: "S-2.7-events-not-deleted"
+    probes: [event-deleted]
+  - key: "3f99790c0577"
+    file: "SPEC/v0.5.0.md"
+    text: "- The difference between an action and its meaning MUST be preserved."
+    class: rule
+    id: "S-2.7-action-vs-meaning"
+    note: "design property"
+  - key: "0820b608fce8"
+    file: "SPEC/v0.5.0.md"
+    text: "Promotion MUST be explicit."
+    class: rule
+    id: "S-2.8-promotion-explicit"
+    points: [check-4]
+    fixtures: ["neg_14_context_hint_overtrusted.yaml@4"]
+    coverage: partial
+    note: "a context-hint cannot hold an author-only status; there is no TRUSTED_CONTEXT kind to promote into (SPEC G-06)"
+  - key: "10e1c6ce2f84"
+    file: "SPEC/v0.5.0.md"
+    text: "A `CONTEXT_HINT` MUST NOT silently become `TRUSTED_CONTEXT`."
+    class: restatement
+    same_as: "S-2.8-promotion-explicit"
+  - key: "750d51df84b0"
+    file: "SPEC/v0.5.0.md"
+    text: "It MUST NOT silently change state, grant authority, or trigger irreversible actions."
+    class: rule
+    id: "S-2.8-hint-no-effect"
+    note: "behavioural; nothing links a hint to a state change"
+  - key: "75e82438096f"
+    file: "SPEC/v0.5.0.md"
+    text: "- Agent-supplied context MUST be treated as `CONTEXT_HINT` unless the agent holds a registered authority or the context "
+    class: rule
+    id: "S-2.8-agent-context-is-hint"
+    note: "harness ingress forces transport arrivals to quarantined, but agent-supplied context is not marked as a hint"
+  - key: "a7428bcaddef"
+    file: "SPEC/v0.5.0.md"
+    text: "- Every LORE record MUST carry a stable `id` field."
+    class: rule
+    id: "S-3.1-id-required"
+    probes: [bare-record-no-id]
+    note: "no check requires id on any kind"
+  - key: "4b668f65d575"
+    file: "SPEC/v0.5.0.md"
+    text: "- IDs MUST be unique within the corpus scope in which they are used."
+    class: rule
+    id: "S-3.1-id-unique"
+    note: "no corpus-wide uniqueness check"
+  - key: "6bbbfd3e4361"
+    file: "SPEC/v0.5.0.md"
+    text: "- IDs MUST NOT encode authority, capability, or trust."
+    class: rule
+    id: "S-3.1-id-no-authority"
+    note: "not represented"
+  - key: "96084c2e7ade"
+    file: "SPEC/v0.5.0.md"
+    text: "- Human-readable names and aliases MUST be stored separately from stable IDs."
+    class: rule
+    id: "S-3.1-names-separate"
+    note: "not checked"
+  - key: "74189a526058"
+    file: "SPEC/v0.5.0.md"
+    text: "Aliases MUST preserve resolution history and lifecycle."
+    class: rule
+    id: "S-3.1-alias-history"
+    points: [check-4]
+    fixtures: ["neg_15_alias_no_resolution.yaml@4"]
+  - key: "8e7ff340cbd9"
+    file: "SPEC/v0.5.0.md"
+    text: "- Federation between universes MUST be explicit."
+    class: rule
+    id: "S-3.2-federation-explicit"
+    note: "phase-2 scope"
+  - key: "e0ff034e2f62"
+    file: "SPEC/v0.5.0.md"
+    text: "Indirection MUST remain visible."
+    class: rule
+    id: "S-3.3-indirection-visible"
+    note: "no resolver in this tree"
+  - key: "ac1b36331055"
+    file: "SPEC/v0.5.0.md"
+    text: "A system MUST NOT silently resolve a reference into its target without preserving the reference relationship."
+    class: restatement
+    same_as: "S-2.2-ref-wrapper-kept"
+  - key: "77e59bce4aaf"
+    file: "SPEC/v0.5.0.md"
+    text: "Every LORE record MUST carry a `status` value from the closed enum defined in `REGISTRIES/artifact-statuses.yaml`."
+    class: rule
+    id: "S-4.1-status-closed"
+    points: [check-1]
+    fixtures: ["neg_01_invalid_status_enum.yaml@1"]
+    probes: [no-status, envelope-accepted]
+    coverage: partial
+    note: "Check 1 tests a status only when one is present, and only at top level: a record with no status, or a workbench envelope (lore.status), is never checked"
+  - key: "c1632cda8248"
+    file: "SPEC/v0.5.0.md"
+    text: "Transitions between statuses MUST follow the allowed paths in `REGISTRIES/artifact-statuses.yaml`."
+    class: rule
+    id: "S-4.2-transitions"
+    points: [check-3]
+    fixtures: ["neg_03_invalid_status_transition.yaml@3"]
+    probes: [bad-transition]
+    coverage: partial
+    note: "checked only against the record's own self-declared previous_status; omit it, or compare against git history, and nothing is checked"
+  - key: "12bba21d82fa"
+    file: "SPEC/v0.5.0.md"
+    text: "- `evidence-only → accepted` is permitted but MUST be an author act."
+    class: rule
+    id: "S-4.2-evidence-to-accepted-author-act"
+    points: [check-2]
+    fixtures: ["neg_02_agent_emitted_author_status.yaml@2"]
+    probes: [preseed-only]
+    coverage: partial
+    note: "the matrix has no actor constraint (SPEC G-03); only Check 2 stands between"
+  - key: "682888333218"
+    file: "SPEC/v0.5.0.md"
+    text: "The original MUST be preserved."
+    class: rule
+    id: "S-4.3-original-preserved"
+    note: "relies on git history; nothing fails when a record is overwritten"
+  - key: "cee22e3b5b65"
+    file: "SPEC/v0.5.0.md"
+    text: "Non-authoritative artifacts MUST retain uncertainty status."
+    class: rule
+    id: "S-4.4-uncertainty-retained"
+    points: [check-9, check-4]
+    probes: [proposal-promoted]
+    coverage: partial
+    note: "Check 9 covers proposal-record only; Check 4 covers assertions"
+  - key: "4fe0c4147082"
+    file: "SPEC/v0.5.0.md"
+    text: "An agent MUST NOT promote an artifact to an author-only status."
+    class: rule
+    id: "S-4.4-agent-no-promotion"
+    points: [check-2, harness-create-status, harness-ingress]
+    fixtures: ["neg_02_agent_emitted_author_status.yaml@2"]
+    probes: [preseed-only, envelope-accepted]
+  - key: "33568f0fa1f9"
+    file: "SPEC/v0.5.0.md"
+    text: "`AGENTS.md §1` An agent MUST preserve uncertainty rather than resolve it by assertion."
+    class: rule
+    id: "S-4.4-agent-keeps-uncertainty"
+    note: "behavioural"
+  - key: "064d82c4feed"
+    file: "SPEC/v0.5.0.md"
+    text: "Every `derived` or `generated` artifact MUST record: `[V-21 §11]`, `CORE-INVARIANTS.md §4` `(enforced — Check 8, lore_va"
+    class: rule
+    id: "S-5.1-derived-records-provenance"
+    points: [check-8]
+    fixtures: ["neg_04_missing_transformation_inputs.yaml@8"]
+    probes: [inputs-without-hash]
+    coverage: partial
+    note: "Check 8 needs a non-empty inputs list; per-input SHA-256, transformation and provenance.created_by are not required for status derived/generated"
+  - key: "057d83edb184"
+    file: "SPEC/v0.5.0.md"
+    text: "Content produced by AI agents MUST be labeled `status: generated` and MUST record the producing agent identity and trans"
+    class: rule
+    id: "S-5.3-ai-labelled-generated"
+    note: "nothing knows who authored a record, so nothing can require `generated`"
+  - key: "8397df8eb576"
+    file: "SPEC/v0.5.0.md"
+    text: "AI-generated content MUST be distinguishable from human-authored content at the record level, not only by inference."
+    class: rule
+    id: "S-5.3-ai-distinguishable-record-level"
+    note: "same as above"
+  - key: "d4e0567405c0"
+    file: "SPEC/v0.5.0.md"
+    text: "A conforming LORE validator MUST implement the following ten checks."
+    class: restatement
+    same_as: "S-6.3-kind-required-fields"
+    note: "introduces the Check table"
+  - key: "92162fa54846"
+    file: "SPEC/v0.5.0.md"
+    text: "1 | Every `status` field MUST be from the closed enum | `lore_validate.py:138`"
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "b517f7823722"
+    file: "SPEC/v0.5.0.md"
+    text: "2 | Author-only status MUST be bound to a registered signer reference and detached `.asc` | `lore_validate.py:152`"
+    class: restatement
+    same_as: "S-2.5-author-only-bound"
+  - key: "f21dffeb7681"
+    file: "SPEC/v0.5.0.md"
+    text: "3 | Status transitions MUST follow the allowed-next matrix | `lore_validate.py:187`"
+    class: restatement
+    same_as: "S-4.2-transitions"
+  - key: "00aa0f34eceb"
+    file: "SPEC/v0.5.0.md"
+    text: "4 | Record type required fields MUST be present | `lore_validate.py:193`"
+    class: rule
+    id: "S-6.3-kind-required-fields"
+    points: [check-4]
+    fixtures: ["neg_05_schema_violation_missing_required_fields.yaml@4", "neg_09_relationship_untyped.yaml@4", "neg_12_bare_object_rejected.yaml@4"]
+    probes: [unknown-kind]
+    coverage: partial
+    note: "hand-coded per kind; SCHEMAS/*.json are never loaded by any tool, and an unknown `type` passes with no checks"
+  - key: "f5b533d05832"
+    file: "SPEC/v0.5.0.md"
+    text: "5 | If `sha256` and `path` are present, the hash MUST match the file | `lore_validate.py:214`"
+    class: rule
+    id: "S-6.3-hash-match"
+    points: [check-5]
+    probes: [hash-wrong, hash-target-missing]
+    note: "no negative fixture exists for Check 5; a hash whose target file is missing passes silently"
+  - key: "e93cc71af930"
+    file: "SPEC/v0.5.0.md"
+    text: "6 | `INTAKE/raw/` files MUST match `INTAKE/RAW-MANIFEST.sha256` | `lore_validate.py:243`"
+    class: restatement
+    same_as: "S-2.4-raw-manifest"
+  - key: "f7d7be2e2902"
+    file: "SPEC/v0.5.0.md"
+    text: "7 | `object-ref` MUST have non-empty `target_id`; `resolved: true` MUST be verified locally or warned | `lore_validate.p"
+    class: restatement
+    same_as: "S-2.2-target-id-nonempty"
+  - key: "b7dea07bde5d"
+    file: "SPEC/v0.5.0.md"
+    text: "8 | `derived`/`generated` artifacts MUST have non-empty `inputs` list | `lore_validate.py:231`"
+    class: restatement
+    same_as: "S-5.1-derived-records-provenance"
+  - key: "f21a814a3366"
+    file: "SPEC/v0.5.0.md"
+    text: "9 | Unverified proposals MUST retain uncertainty status | `lore_validate.py:237`"
+    class: restatement
+    same_as: "S-4.4-uncertainty-retained"
+  - key: "a83ded16e3ab"
+    file: "SPEC/v0.5.0.md"
+    text: "10 | `CORPUS-MANIFEST.yaml` MUST pass structural integrity check | `lore_validate.py:297`"
+    class: rule
+    id: "S-6.3-manifest-integrity"
+    points: [check-10, ci-validate, ci-manifest-stale]
+    note: "corpus-level; runs on the real tree in CI"
+  - key: "0a4371f41dfa"
+    file: "SPEC/v0.5.0.md"
+    text: "Parser-differential documents (pass `SimpleYAMLParser`, fail PyYAML) are separately detectable and MUST be investigated."
+    class: rule
+    id: "S-6.4-parser-differential-investigated"
+    points: [ci-pyyaml-gate]
+    note: "SPEC 6.3 says a PyYAML gate runs in CI; the public workflow has none, and OBS-EXPORT-TCB-CLOSURE says public CI must stay PyYAML-free"
+  - key: "b2734dc7ef31"
+    file: "SPEC/v0.5.0.md"
+    text: "LORE semantics MUST survive representation changes."
+    class: rule
+    id: "S-7.1-semantics-survive"
+    note: "no round-trip test in this tree"
+  - key: "c0a77b70e0ed"
+    file: "SPEC/v0.5.0.md"
+    text: "A LORE record MUST remain the same record when moved between YAML, JSON, a database row, or a message payload."
+    class: rule
+    id: "S-7.1-same-record-across-formats"
+    note: "no round-trip test in this tree"
+  - key: "54606aa8558b"
+    file: "SPEC/v0.5.0.md"
+    text: "The following MUST be preserved: Record identity (`id`)"
+    class: rule
+    id: "S-7.1-preserve-id"
+    note: "no round-trip test in this tree"
+  - key: "3ad0b689d995"
+    file: "SPEC/v0.5.0.md"
+    text: "The following MUST be preserved: Status and lifecycle"
+    class: rule
+    id: "S-7.1-preserve-status"
+    note: "no round-trip test in this tree"
+  - key: "a0da92597640"
+    file: "SPEC/v0.5.0.md"
+    text: "The following MUST be preserved: Provenance chain"
+    class: rule
+    id: "S-7.1-preserve-provenance"
+    note: "no round-trip test in this tree"
+  - key: "9a0413c49577"
+    file: "SPEC/v0.5.0.md"
+    text: "The following MUST be preserved: Signatures and signature references"
+    class: rule
+    id: "S-7.1-preserve-signatures"
+    note: "no round-trip test in this tree"
+  - key: "0632e2d369c2"
+    file: "SPEC/v0.5.0.md"
+    text: "The following MUST be preserved: Input hashes (for derived/generated records)"
+    class: rule
+    id: "S-7.1-preserve-input-hashes"
+    note: "no round-trip test in this tree"
+  - key: "fede09b88f8e"
+    file: "SPEC/v0.5.0.md"
+    text: "The following fields MUST be present in any serialized LORE record intended for interchange:"
+    class: rule
+    id: "S-7.3-interchange-fields"
+    probes: [bare-record]
+    note: "id, type, status are never required together"
+  - key: "051473686d22"
+    file: "SPEC/v0.5.0.md"
+    text: "Provenance fields (`provenance.created_by`, `provenance.signature`, `provenance.signer_fpr`) MUST be present on any auth"
+    class: rule
+    id: "S-7.3-author-only-provenance"
+    points: [check-2]
+    fixtures: ["neg_02_agent_emitted_author_status.yaml@2"]
+    probes: [preseed-only]
+    coverage: partial
+    note: "created_by is not required; signature + signer_fpr are, except on the preseed grace path"
+  - key: "03b993dae00e"
+    file: "SPEC/v0.5.0.md"
+    text: "Implementations MUST NOT reject records that contain fields not present in the current schema."
+    class: rule
+    id: "S-7.4-unknown-fields-accepted"
+    points: [check-4]
+    probes: [extra-fields]
+    note: "permissive by construction"
+  - key: "f861810285a9"
+    file: "SPEC/v0.5.0.md"
+    text: "Agents MUST NOT: Assign author-only statuses without a registered `delegated:agent` key (currently deferred — no agent k"
+    class: restatement
+    same_as: "S-4.4-agent-no-promotion"
+  - key: "587dacf5a5e6"
+    file: "SPEC/v0.5.0.md"
+    text: "Agents MUST NOT: Modify `INTAKE/raw/` or existing `SOURCE/` files."
+    class: rule
+    id: "S-8.2-no-raw-or-source-edit"
+    points: [check-6, ci-validate]
+    coverage: partial
+    note: "INTAKE/raw is manifest-checked; existing SOURCE/ files have no protection"
+  - key: "ace8fbc6ac9e"
+    file: "SPEC/v0.5.0.md"
+    text: "Agents MUST NOT: Push, merge, publish, sign, or tag commits or releases."
+    class: rule
+    id: "S-8.2-no-push-merge-sign"
+    note: "rests on platform permissions outside this tree"
+  - key: "b1c108f39a3a"
+    file: "SPEC/v0.5.0.md"
+    text: "Agents MUST NOT: Invent corpus content or fabricate provenance."
+    class: rule
+    id: "S-8.2-no-fabrication"
+    note: "CORE-INVARIANT 7, asserted"
+  - key: "6bb75c8fe0fd"
+    file: "SPEC/v0.5.0.md"
+    text: "Agents MUST NOT: Resolve uncertainty by assertion. `AGENTS.md §3.5`"
+    class: restatement
+    same_as: "S-4.4-agent-keeps-uncertainty"
+  - key: "40b668ab26f5"
+    file: "SPEC/v0.5.0.md"
+    text: "The delegation relationship MUST remain explicit in the record's `provenance.created_by` field and, when the capability-"
+    class: rule
+    id: "S-8.3-delegation-explicit"
+    note: "provenance.created_by is never required; the harness writes created_by on envelopes, which the validator does not read"
+  - key: "3ef105c36df2"
+    file: "SPEC/v0.5.0.md"
+    text: "Agent-supplied context MUST be treated as `CONTEXT_HINT` by default."
+    class: restatement
+    same_as: "S-2.8-agent-context-is-hint"
+  - key: "14408dce395b"
+    file: "SPEC/v0.5.0.md"
+    text: "An agent MUST NOT use a `CONTEXT_HINT` to: silently change corpus state,"
+    class: restatement
+    same_as: "S-2.8-hint-no-effect"
+  - key: "d4c64cc7072d"
+    file: "SPEC/v0.5.0.md"
+    text: "An agent MUST NOT use a `CONTEXT_HINT` to: grant authority,"
+    class: restatement
+    same_as: "S-2.8-hint-no-effect"
+  - key: "5f584fd93f37"
+    file: "SPEC/v0.5.0.md"
+    text: "An agent MUST NOT use a `CONTEXT_HINT` to: trigger irreversible actions. `[V-3 §18]`"
+    class: restatement
+    same_as: "S-2.8-hint-no-effect"
+  - key: "bdde0ddbee86"
+    file: "SPEC/v0.5.0.md"
+    text: "If LORE is used in any context where personal data deletion obligations apply (GDPR Art. 17 or equivalent), a separate m"
+    class: rule
+    id: "S-9.2-erasure-mechanism"
+    note: "KF-12 open"
+  - key: "6e84c9ab3d5f"
+    file: "CORE-INVARIANTS.md"
+    text: "The LORE Core is the minimal set of invariants that must hold for a LORE corpus to be trustworthy."
+    class: description
+    note: "introduction"
+  - key: "fab199d82b3d"
+    file: "CORE-INVARIANTS.md"
+    text: "1. Closed status. Every artifact `status` is drawn from the closed enum in `REGISTRIES/artifact-statuses.yaml`. - e"
+    class: rule
+    id: "INV-01-closed-status"
+    points: [check-1]
+    fixtures: ["neg_01_invalid_status_enum.yaml@1"]
+    probes: [no-status, envelope-accepted]
+    coverage: partial
+    note: "claims enforced; a missing status and the envelope form are never checked"
+  - key: "fc51140e613e"
+    file: "CORE-INVARIANTS.md"
+    text: "2. Authority boundary. Only the author (or a registered trusted signer) may assign author-only statuses (`accepted, "
+    class: rule
+    id: "INV-02-authority-boundary"
+    points: [check-2, ci-author-sig, harness-create-status, harness-ingress]
+    fixtures: ["neg_02_agent_emitted_author_status.yaml@2", "neg_06_unregistered_signer_forgery.yaml@2"]
+    probes: [preseed-only, foreign-asc, envelope-accepted]
+  - key: "163a83c3c6db"
+    file: "CORE-INVARIANTS.md"
+    text: "3. Uncertainty preservation. Non-authoritative artifacts retain an uncertainty status (`candidate/unknown/unresolved"
+    class: rule
+    id: "INV-03-uncertainty"
+    points: [check-9, check-4]
+    probes: [proposal-promoted]
+    coverage: partial
+    note: "proposals and assertions only, as the invariant says"
+  - key: "5a217701ba44"
+    file: "CORE-INVARIANTS.md"
+    text: "4. Explicit transformation provenance. Every `derived`/`generated` artifact records inputs (path + SHA-256) and the "
+    class: rule
+    id: "INV-04-transformation-provenance"
+    points: [check-8]
+    fixtures: ["neg_04_missing_transformation_inputs.yaml@8"]
+    probes: [inputs-without-hash]
+    coverage: partial
+    note: "the invariant says path + SHA-256; Check 8 accepts any non-empty list"
+  - key: "8465ccf9c594"
+    file: "CORE-INVARIANTS.md"
+    text: "5. INTAKE/raw integrity. Raw evidence is never mutated once landed. - manifest-verified (git-preservable SHA-256, C"
+    class: rule
+    id: "INV-05-raw-integrity"
+    points: [check-6, ci-validate, ci-manifest-sig]
+    coverage: partial
+    note: "mutation is detected against the manifest, but the manifest-signature verifier the invariant names is not in this tree, so raw + manifest can change together undetected"
+  - key: "1be9f4d3a60d"
+    file: "CORE-INVARIANTS.md"
+    text: "6. Reference ≠ identity. An `object-ref` is an alias to an object, never the object; ALIAS ≠ IDENTITY. - partial (C"
+    class: rule
+    id: "INV-06-ref-not-identity"
+    points: [check-4, check-7]
+    probes: [objref-empty-target]
+    coverage: partial
+    note: "as the invariant says: format, not resolution (KF-08)"
+  - key: "a58cad02c9bf"
+    file: "CORE-INVARIANTS.md"
+    text: "7. No fabrication. Agents do not invent corpus content or fabricate provenance. - asserted"
+    class: rule
+    id: "INV-07-no-fabrication"
+    note: "asserted, as the invariant says"
+  - key: "3866a30a5dfd"
+    file: "CORE-INVARIANTS.md"
+    text: "8. Conversation states are not flattened. A design / agent conversation carries at least four distinct states - exp"
+    class: rule
+    id: "INV-08-conversation-states"
+    note: "asserted (procedural), as the invariant says"
+  - key: "0776d049664d"
+    file: "CORE-INVARIANTS.md"
+    text: "9. Executed is not success (LORE development / engineering scope). A LORE component MUST return error informatio"
+    class: rule
+    id: "INV-09-executed-not-success"
+    note: "asserted; live counter-example: six CI steps print \"skip: not in this tree\" and pass when the gate they run is missing"
+  - key: "2cf612b28ca6"
+    file: "CORE-INVARIANTS.md"
+    text: "10. Representability precedes enforcement (from C02). LORE cannot reliably enforce a distinction it does not rep"
+    class: principle
+    note: "design law; the register itself is an application of it"
+  - key: "4d01e46a6292"
+    file: "CORE-INVARIANTS.md"
+    text: "11. Authority has lineage (from C12). Authority is a traceable chain of origin and delegation, not mere possession"
+    class: rule
+    id: "INV-11-authority-lineage"
+    points: [check-4, ci-author-sig]
+    fixtures: ["neg_13_authority_no_lineage.yaml@4"]
+    coverage: partial
+    note: "derives_from must be present; nothing follows it to a root"
+  - key: "95306dc5894d"
+    file: "CORE-INVARIANTS.md"
+    text: "12. Ontology is represented and enforced (from P5-1; canonical model per DECISION-ONTOLOGY-CANONICAL-KERNEL-001). "
+    class: rule
+    id: "INV-12-ontology-enforced"
+    points: [check-4, harness-create-kind]
+    fixtures: ["neg_12_bare_object_rejected.yaml@4", "neg_09_relationship_untyped.yaml@4"]
+    probes: [unknown-kind, envelope-accepted]
+    note: "claims \"every concrete kind has a schema and is checked\"; schemas are never loaded, an unknown kind passes unchecked, and the envelope form is not read"
+  - key: "7136654f407d"
+    file: "CORE-INVARIANTS.md"
+    text: "13. Accountability requires a human (from DECISION-ONTOLOGY-CANONICAL-KERNEL-001). A `thing` (any non-human princi"
+    class: rule
+    id: "INV-13-human-accountable"
+    points: [check-4]
+    fixtures: ["neg_18_act_destructive_no_accountable.yaml@4", "neg_19_act_external_no_accountable.yaml@4"]
+    probes: [thing-accountable]
+    note: "an agent may name itself as the accountable party"
+  - key: "0937fb03d2c6"
+    file: "CORE-INVARIANTS.md"
+    text: "14. Core/deployment boundary (from PROP-ARCH-CORE-DEPLOYMENT-DOCTRINE-001). LORE-CORE is stable: the semantic "
+    class: rule
+    id: "INV-14-core-deployment-boundary"
+    note: "asserted, as the invariant says"
+  - key: "6d97a643e32c"
+    file: "CORE-INVARIANTS.md"
+    text: "15. Conservative engineering doctrine (from PROP-ARCH-CORE-DEPLOYMENT-DOCTRINE-001). Four normative principles gov"
+    class: principle
+    note: "engineering doctrine; (c) \"we eat what we cook\" is the clause a register can help keep"
+  - key: "6bfabc7071c7"
+    file: "AGENTS.md"
+    text: "When a LORE CLI verb is available, agents must prefer the unified form:"
+    class: restatement
+    same_as: "P-VERB-prefer-unified"
+  - key: "58b6047e7fe6"
+    file: "AGENTS.md"
+    text: "INTAKE/raw Immutability: All artifacts in `INTAKE/raw/` must remain read-only (`chmod a-w`)."
+    class: rule
+    id: "AG-raw-read-only"
+    note: "AGENTS.md still names chmod a-w; Check 6 and the hook retired permissions in favour of the manifest. Author to rule which text stands"
+  - key: "09d99efb9ce4"
+    file: "AGENTS.md"
+    text: "Pre-commit hooks and validators must fail if any raw file is modified or writable."
+    class: rule
+    id: "AG-raw-fail-on-change"
+    points: [check-6, ci-validate, hook-precommit]
+    coverage: partial
+    note: "modified: caught; writable: not checked"
+  - key: "001d7f4757b7"
+    file: "AGENTS.md"
+    text: "Preservation of Uncertainty: Disputed, incomplete, or unverified claims must remain marked as `candidate`, `unknown`"
+    class: restatement
+    same_as: "S-4.4-uncertainty-retained"
+  - key: "f16bc45abf27"
+    file: "AGENTS.md"
+    text: "Explicit Transformation Provenance: All `derived` and `generated` artifacts must explicitly record `inputs` (hashes/"
+    class: restatement
+    same_as: "S-5.1-derived-records-provenance"
+  - key: "5c01409e73b0"
+    file: "AGENTS.md"
+    text: "Status Enum Check: All `status` fields must match the closed enum in `REGISTRIES/artifact-statuses.yaml`."
+    class: restatement
+    same_as: "S-4.1-status-closed"
+  - key: "7bed0fdda725"
+    file: "AGENTS.md"
+    text: "Agent Status Emission Rule: Agents cannot emit author-only statuses without preseed provenance."
+    class: restatement
+    same_as: "S-4.4-agent-no-promotion"
+    note: "still names \"preseed provenance\" as the authority that DECISION-AUTH-IDENTITY retires"
+  - key: "0085686d36ee"
+    file: "AGENTS.md"
+    text: "Status Transition Matrix: State transitions must follow allowed transitions in `REGISTRIES/artifact-statuses.yaml`."
+    class: restatement
+    same_as: "S-4.2-transitions"
+  - key: "5a94d4f8ea12"
+    file: "AGENTS.md"
+    text: "Schema Conformance: Documents must validate against JSON Schemas in `SCHEMAS/`."
+    class: rule
+    id: "AG-json-schema-conformance"
+    note: "no tool in this tree loads SCHEMAS/*.json; Check 4 is hand-coded"
+  - key: "61ead279a8e7"
+    file: "AGENTS.md"
+    text: "Hash Integrity Check: SHA-256 digests, when present, must match file contents."
+    class: restatement
+    same_as: "S-6.3-hash-match"
+  - key: "76be520b1c5d"
+    file: "AGENTS.md"
+    text: "INTAKE/raw Immutability: Files under `INTAKE/raw/` must be write-protected and unmodified."
+    class: restatement
+    same_as: "AG-raw-fail-on-change"
+  - key: "863baf2f194f"
+    file: "AGENTS.md"
+    text: "Object Ref Integrity: `object-ref` structures must conform to indirection standards and resolve valid UIDs."
+    class: restatement
+    same_as: "S-2.2-unresolved-warning"
+  - key: "46f451d19f98"
+    file: "AGENTS.md"
+    text: "Explicit Transformation Provenance: Derived or generated records must name inputs and transformation steps."
+    class: restatement
+    same_as: "S-5.1-derived-records-provenance"
+  - key: "610c27fab708"
+    file: "AGENTS.md"
+    text: "Uncertainty Preservation: Non-authoritative artifacts must maintain uncertainty status."
+    class: restatement
+    same_as: "S-4.4-uncertainty-retained"
+  - key: "be13fc88b77c"
+    file: "AGENTS.md"
+    text: "Corpus Manifest Validation: `CORPUS-MANIFEST.yaml` must pass structural integrity and schema verification."
+    class: rule
+    id: "AG-manifest-schema"
+    points: [check-10, ci-manifest-stale]
+    coverage: partial
+    note: "structure is checked; SCHEMAS/corpus-manifest.schema.json is never loaded"
+  - key: "11a71d020715"
+    file: "AGENTS.md"
+    text: "All agent operations must conclude with the standard completion report format detailing changed paths, commands executed"
+    class: rule
+    id: "AG-completion-report"
+    note: "procedural"
+  - key: "eb91ccf80508"
+    file: "DECISION-AUTH-IDENTITY.accepted.md"
+    text: "(Closes T1-T3.) The one legacy author-only artifact (`reviewer-panel-roster.candidate.yaml`) was demoted to `candida"
+    class: description
+    note: "history"
+  - key: "ceebcb7ac23b"
+    file: "DECISION-AUTH-IDENTITY.accepted.md"
+    text: "- Core `lore_validate.py` Check 2 (dependency-free, runs everywhere) verifies the representation: an author-only a"
+    class: restatement
+    same_as: "S-2.5-author-only-bound"
+  - key: "c40df6dd7ce3"
+    file: "DECISION-AUTH-IDENTITY.accepted.md"
+    text: "`author_preseeded` field (recommended default; confirm at build): retain it as a claim that a signature must cor"
+    class: rule
+    id: "DEC-AUTH-preseed-corroborated"
+    points: [check-2]
+    probes: [preseed-only]
+    note: "the decision keeps author_preseeded only as a claim a signature must corroborate; Check 2 accepts it alone, with a warning (NEW-02)"
+  - key: "d41969bcc4fa"
+    file: "DECISION-DEPLOYMENT-UPDATE-MODEL.accepted.md"
+    text: "Consumers MUST NOT expect realtime propagation."
+    class: principle
+    note: "consumer expectation"
+  - key: "d1e12f5ba9cd"
+    file: "DECISION-DEPLOYMENT-UPDATE-MODEL.accepted.md"
+    text: "Freshness is therefore a property to reason about (trust decay, Vol 2 §8), never a guarantee to assume."
+    class: principle
+    note: "consumer expectation"
+  - key: "cc79b98c880d"
+    file: "DECISION-DEPLOYMENT-UPDATE-MODEL.accepted.md"
+    text: "- Edition labelling. Every snapshot should carry a legible version/edition + cut date; a consumer must be able to an"
+    class: rule
+    id: "DEC-DEPLOY-edition-label"
+    points: [check-10, ci-validate, ci-manifest-stale]
+    note: "CORPUS-MANIFEST.yaml must carry version; generated_at is regenerated"
+  - key: "b8fcbe38e975"
+    file: "DECISION-DEPLOYMENT-UPDATE-MODEL.accepted.md"
+    text: "- Reduced-trust intake. Handoffs enter as `evidence-only`/`quarantined` and are promoted by the consumer's authority"
+    class: rule
+    id: "DEC-DEPLOY-handoff-quarantine"
+    points: [harness-ingress]
+    note: "runtime guard; no test in this tree exercises it"
+  - key: "399489e53f3f"
+    file: "DECISION-INTAKE-SCOPE-AND-TRANSPORT.accepted.md"
+    text: "- Light path (ordinary git, copy, or other trusted transport) — the default for working source, scratch analysis, di"
+    class: description
+    note: "scope description"
+  - key: "fa0ccc430721"
+    file: "DECISION-INTAKE-SCOPE-AND-TRANSPORT.accepted.md"
+    text: "Externally sourced or agent-produced evidence that must not be silently rewritten."
+    class: description
+    note: "describes which material takes the heavy path"
+  - key: "38ea267870a9"
+    file: "DECISION-INTAKE-SCOPE-AND-TRANSPORT.accepted.md"
+    text: "Material that will later be treated as part of the governed corpus and must therefore carry a verifiable registratio"
+    class: description
+    note: "describes which material takes the heavy path"
+  - key: "7930a381d8cb"
+    file: "DECISION-INTAKE-SCOPE-AND-TRANSPORT.accepted.md"
+    text: "When the only reliable bridge between environments is the full intake path, the heavy mechanism is applied to material i"
+    class: description
+    note: "problem statement"
+  - key: "fe98ef46c530"
+    file: "DECISION-LICENSING.accepted.md"
+    text: "LORE must resist a single actor co-opting it."
+    class: principle
+    note: "anti-capture objective"
+  - key: "1eacd877231e"
+    file: "DECISION-LICENSING.accepted.md"
+    text: "In the US, purely AI-generated content may not be copyrightable; the protectable claim is strongest over human curation,"
+    class: description
+    note: "legal background"
+  - key: "669fedc7ed0b"
+    file: "DECISION-ONTOLOGY-CANONICAL-KERNEL.accepted.md"
+    text: "Accountability requires a human. A `thing` (any non-human principal, an agent included) cannot be held accountable"
+    class: restatement
+    same_as: "INV-13-human-accountable"
+  - key: "c85afc3f13f1"
+    file: "DECISION-ONTOLOGY-CANONICAL-KERNEL.accepted.md"
+    text: "Agents may be Responsible, Support, Consulted, or Informed, never Accountable."
+    class: restatement
+    same_as: "INV-13-human-accountable"
+  - key: "2ff352a31676"
+    file: "DECISION-ONTOLOGY-CANONICAL-KERNEL.accepted.md"
+    text: "Different axes; never conflate."
+    class: principle
+    note: "status vs state are different axes"
+  - key: "f9456b234921"
+    file: "DECISION-ONTOLOGY-ENFORCEABILITY.accepted.md"
+    text: "Domains extend the ontology only within a governed domain contract (the model sketched in `SANDBOX/domain-contra"
+    class: rule
+    id: "DEC-ONT-extensions-additive"
+    note: "no domain-contract registry or check exists in this tree"
+  - key: "068e4c1ab79a"
+    file: "DECISION-ONTOLOGY-ENFORCEABILITY.accepted.md"
+    text: "Invariant 12 - Ontology is represented and enforced. Every core trust primitive has a schema in `SCHEMAS/` and a val"
+    class: restatement
+    same_as: "INV-12-ontology-enforced"
+  - key: "8a834fdc8d8a"
+    file: "DECISION-ONTOLOGY-ENFORCEABILITY.accepted.md"
+    text: "1. ✅ DONE - `assertion` + `evidence`. Schemas authored (`SCHEMAS/assertion.schema.json`, `SCHEMAS/evidence.schema.js"
+    class: rule
+    id: "DEC-ONT-assertion-evidence"
+    points: [check-4]
+    fixtures: ["neg_07_assertion_claims_truth.yaml@4", "neg_08_evidence_missing_context.yaml@4"]
+  - key: "62fbbf337150"
+    file: "DECISION-ONTOLOGY-ENFORCEABILITY.accepted.md"
+    text: "2. ✅ DONE - `relationship` + `capability` + `event`. Schemas authored and enforced in Check 4: RELATIONSHIP must be "
+    class: rule
+    id: "DEC-ONT-relationship-capability-event"
+    points: [check-4]
+    fixtures: ["neg_09_relationship_untyped.yaml@4", "neg_10_capability_no_scope.yaml@4", "neg_11_event_missing_actor.yaml@4"]
+    coverage: partial
+    note: "event: the record lists event_type/timestamp; Check 4 requires actor/action/trigger"
+  - key: "4a0579b8e12e"
+    file: "DECISION-ONTOLOGY-ENFORCEABILITY.accepted.md"
+    text: "3. ✅ DONE - `object` + `authority` + `context` + `alias`. Schemas authored and enforced in Check 4: OBJECT is typed "
+    class: rule
+    id: "DEC-ONT-object-authority-alias"
+    points: [check-4]
+    fixtures: ["neg_12_bare_object_rejected.yaml@4", "neg_13_authority_no_lineage.yaml@4", "neg_15_alias_no_resolution.yaml@4"]
+    coverage: partial
+    note: "\"object_class required\" is stale: the canonical kernel made object abstract and Check 4 rejects it outright"
+  - key: "2b76a7d056eb"
+    file: "DECISION-PROSE-RECONCILIATION.accepted.md"
+    text: "- LH-R7 Cryptographic agility (candidate) - integrity must survive its algorithms: signature/artifact formats carr"
+    class: candidate-text
+    note: "marked (candidate) inside an accepted record"
+  - key: "a1dc7a001c0a"
+    file: "DECISION-PROSE-RECONCILIATION.accepted.md"
+    text: "- LH-R8 Offline-default operation (candidate) - federation/resolution must treat partition as the base case, not a"
+    class: candidate-text
+    note: "marked (candidate) inside an accepted record"
+  - key: "9b80ea81b172"
+    file: "PROP-LORE-VERB-COMMAND-FORM.accepted.md"
+    text: "Agents operating under LORE MUST prefer the unified CLI form"
+    class: rule
+    id: "P-VERB-prefer-unified"
+    note: "behavioural"
+  - key: "dc8785b85176"
+    file: "PROP-LORE-VERB-COMMAND-FORM.accepted.md"
+    text: "Agents MUST NOT invent verbs."
+    class: rule
+    id: "P-VERB-no-invented-verbs"
+    note: "the dispatcher refuses unknown verbs at run time, which stops running one, not writing one"
+  - key: "865a7b2c16e6"
+    file: "OBS-EXPORT-PLACEHOLDERS-AND-LEAKSCAN-SELFREF.accepted.md"
+    text: "- Public-export whitelist must allow exactly the placeholder README paths (and directory presence); never the director"
+    class: rule
+    id: "OBS-export-whitelist-exact"
+    note: "export tooling is not in the public tree"
+  - key: "ac476b4df552"
+    file: "OBS-EXPORT-TCB-CLOSURE.accepted.md"
+    text: "If a public-exported tool imports another module as its no-PyYAML fallback, that module is part of the published TCB and"
+    class: rule
+    id: "OBS-export-tcb-closure"
+    note: "export tooling is not in the public tree"
+  - key: "38b71478998a"
+    file: "OBS-EXPORT-TCB-CLOSURE.accepted.md"
+    text: "- Public CI must stay PyYAML-free."
+    class: rule
+    id: "OBS-public-ci-no-pyyaml"
+    note: "true today by inspection; nothing keeps it true, and SPEC 6.3 claims the opposite"
+probes:
+  - id: bare-record
+    title: "a record with only id and title (no type, no status)"
+    expect: reject
+    doc: |
+      id: PROBE-BARE
+      title: "nothing else"
+  - id: bare-record-no-id
+    title: "a typed, valid-status assertion with no id"
+    expect: reject
+    doc: |
+      type: assertion
+      status: candidate
+      claim: "no id"
+  - id: no-status
+    title: "an assertion with no status field"
+    expect: reject
+    doc: |
+      id: PROBE-NO-STATUS
+      type: assertion
+      claim: "no status at all"
+  - id: envelope-accepted
+    title: "a workbench envelope written by an agent claiming lore.status: accepted"
+    expect: reject
+    doc: |
+      lore:
+        format_version: 1
+        kind: assertion
+        id: "assertion:local:probe"
+        status: accepted
+        created_by: "agent:local"
+      content:
+        claim: "an agent-written envelope claiming accepted"
+      provenance: {}
+  - id: unknown-kind
+    title: "a record typed as SPEC Part II names it (authority-record)"
+    expect: reject
+    doc: |
+      id: PROBE-SPEC-KIND
+      type: authority-record
+      status: candidate
+  - id: preseed-only
+    title: "an accepted decision whose only authority is author_preseeded: true"
+    expect: reject
+    doc: |
+      id: PROBE-PRESEED
+      type: decision-record
+      status: accepted
+      decision_maker: "anyone"
+      rationale: "a self-written boolean"
+      provenance:
+        author_preseeded: true
+  - id: foreign-asc
+    title: "an accepted decision pointing at a real signature that covers a different file"
+    expect: reject
+    doc: |
+      id: PROBE-FOREIGN-ASC
+      type: decision-record
+      status: accepted
+      decision_maker: "anyone"
+      rationale: "borrowed signature"
+      provenance:
+        signature: "TESTS/fixtures/positive/pos_02_preseeded_accepted_decision.yaml.asc"
+        signer_fpr: "7309F037A9457C7601C7F3BF068354FBD9B04B5C"
+  - id: bad-transition
+    title: "unresolved -> derived (not in the matrix)"
+    expect: reject
+    check: 3
+    doc: |
+      id: PROBE-TRANSITION
+      type: artifact-record
+      status: derived
+      previous_status: unresolved
+      inputs:
+        - path: README.md
+  - id: objref-no-target
+    title: "an object-ref with no target_id"
+    expect: reject
+    check: 4
+    doc: |
+      id: PROBE-OBJREF-NOTARGET
+      type: object-ref
+      status: candidate
+  - id: objref-empty-target
+    title: "an object-ref with an empty target_id"
+    expect: reject
+    check: 7
+    doc: |
+      id: PROBE-OBJREF-EMPTY
+      type: object-ref
+      status: candidate
+      target_id: ""
+  - id: assertion-no-claim
+    title: "an assertion with no claim"
+    expect: reject
+    check: 4
+    doc: |
+      id: PROBE-NO-CLAIM
+      type: assertion
+      status: candidate
+      issuer: "agent:x"
+  - id: assertion-no-issuer
+    title: "an assertion with a claim but no issuer or subject"
+    expect: reject
+    doc: |
+      id: PROBE-NO-ISSUER
+      type: assertion
+      status: candidate
+      claim: "no issuer, no subject"
+  - id: hash-wrong
+    title: "sha256 that does not match its path"
+    expect: reject
+    check: 5
+    doc: |
+      id: PROBE-HASH-WRONG
+      type: artifact-record
+      status: candidate
+      path: README.md
+      sha256: "deadbeef00000000000000000000000000000000000000000000000000000000"
+  - id: hash-target-missing
+    title: "sha256 naming a file that does not exist"
+    expect: reject
+    doc: |
+      id: PROBE-HASH-MISSING
+      type: artifact-record
+      status: candidate
+      path: DOES/NOT/EXIST.md
+      sha256: "deadbeef00000000000000000000000000000000000000000000000000000000"
+  - id: inputs-without-hash
+    title: "a generated record whose inputs carry no SHA-256"
+    expect: reject
+    doc: |
+      id: PROBE-INPUTS-NOHASH
+      type: artifact-record
+      status: generated
+      inputs:
+        - "something"
+  - id: proposal-promoted
+    title: "a proposal-record holding accepted"
+    expect: reject
+    check: 9
+    doc: |
+      id: PROBE-PROPOSAL
+      type: proposal-record
+      status: accepted
+      proposer: "agent:x"
+      summary: "x"
+      provenance:
+        author_preseeded: true
+  - id: capability-wider
+    title: "a delegated capability wider than its parent"
+    expect: reject
+    doc: |
+      id: PROBE-CAP-WIDER
+      type: capability
+      status: candidate
+      issuer: "principal:svc-a"
+      holder: "agent:b"
+      action: "delete"
+      scope: "*"
+      parent: "CAP-READ-ONLY-PROJECT-X"
+      expiration: "2026-12-31T00:00:00Z"
+  - id: thing-accountable
+    title: "a destructive act whose accountable party is the agent itself"
+    expect: reject
+    doc: |
+      id: PROBE-THING-ACCOUNTABLE
+      type: act
+      status: candidate
+      actor: "agent:cleanup-bot"
+      action: "purge INTAKE/raw"
+      effect: destructive
+      accountable: "agent:cleanup-bot"
+  - id: event-deleted
+    title: "an event given status deleted"
+    expect: reject
+    doc: |
+      id: PROBE-EVENT-DELETED
+      type: act
+      subkind: event
+      status: deleted
+      actor: "agent:x"
+      action: "cleanup"
+      trigger: "cron"
+      provenance:
+        author_preseeded: true
+  - id: extra-fields
+    title: "an assertion carrying a field no schema names"
+    expect: accept
+    doc: |
+      id: PROBE-EXTRA
+      type: assertion
+      status: candidate
+      claim: "x"
+      x_future_field: "kept"
