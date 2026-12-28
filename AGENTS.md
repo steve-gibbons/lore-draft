@@ -93,3 +93,14 @@ The Phase-1 bootstrap tree consists of:
 ## 6. Completion & Reporting
 
 All agent operations must conclude with the standard completion report format detailing changed paths, commands executed, fixture test results, validator status, limitations, and unresolved questions for the author.
+
+
+## Internal agent collaboration (RACP)
+
+This repository participates in the owner's internal use of the Repository Agent Collaboration Protocol (RACP). The reference snapshot is [RACP at commit a06e30afb8b1d081409cc93220e3a5b1d54ced64](https://github.com/steve-gibbons/racp/tree/a06e30afb8b1d081409cc93220e3a5b1d54ced64).
+
+Use RACP proportionately for owner-directed collaborative work. Its work brief, Work Participation Declaration, handover, and result are semantic building blocks, not mandatory files or a fixed sequence. Prefer existing repository records and host-native mechanisms. Routine, low-risk edits do not require formal coordination records. For substantial, consequential, overlapping, multi-agent, or interruption-prone work, use only the records that materially improve bounded scope, discoverability, recovery, or review.
+
+When instructed `HC` (Home Check), revisit this repository's authoritative shared state and the records relevant to the active work or stated event. Reconcile material changes and report conflicts, blockers, and inaccessible sources. HC is read-and-reconcile by default; it does not authorize work, expand scope, write back, or discard local work.
+
+RACP is an internal coordination convention, not a source of project authority. These instructions and the repository's own governing records take precedence. A Declaration, branch, assignment, review, CI result, handover, or RACP result does not grant permission or establish project acceptance. This section governs owner-directed internal agent work; it does not impose RACP participation on outside contributors.
