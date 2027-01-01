@@ -95,7 +95,7 @@ A current implementation candidate is available for evaluation; this is a resear
 
 The upstream [rPGP](https://github.com/rpgp/rpgp) project publishes the Rust crate `pgp` version 0.23.1 (2026-12-23) and states that RFC 9980 support is enabled by the `pqc` feature. Its implementation-status document marks v6 key generation/import/export and RFC 9980 ML-DSA, SLH-DSA and ML-KEM support. Its `tests/pqc.rs` includes ML-DSA-65+Ed25519 v6 key fixtures and signed-message generation/verification, positive/negative detached-signature verification, and standalone SLH-DSA detached-signature verification.
 
-This is a more concrete RFC 9980 signature implementation candidate than the current GnuPG release notes, which document `--allow-9980` and ML-KEM encryption support but do not document ML-DSA detached-signature generation/verification. rPGP is a low-level Rust library, not a drop-in GPG CLI replacement; it leaves higher-level OpenPGP semantics to the application.
+This is a more concrete RFC 9980 signature implementation candidate than the current GnuPG 2.5.24/2.5.25 release notes, which document RFC 9980 ML-KEM encryption support but do not document ML-DSA detached-signature generation/verification. rPGP is a low-level Rust library, not a drop-in GPG CLI replacement; it leaves higher-level OpenPGP semantics to the application.
 
 Important constraints:
 - Composite ML-DSA+Ed25519 retains classical Ed25519. Standalone SLH-DSA is the PQC-only signature option in RFC 9980; benchmark size and performance before selecting it.
