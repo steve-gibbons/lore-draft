@@ -89,6 +89,25 @@ Any public release of a migrated LORE design must be author-governed and coordin
 - NIST FIPS 204, ML-DSA: https://csrc.nist.gov/pubs/fips/204/final
 - NIST FIPS 205, SLH-DSA: https://csrc.nist.gov/pubs/fips/205/final
 
-## 8. Limitations
+## 8. Candidate OpenPGP implementation evaluation — rPGP 0.23.1
+
+A current implementation candidate is available for evaluation; this is a research lead, not an accepted LORE architecture decision.
+
+The upstream [rPGP](https://github.com/rpgp/rpgp) project publishes the Rust crate `pgp` version 0.23.1 (2026-12-23) and states that RFC 9980 support is enabled by the `pqc` feature. Its implementation-status document marks v6 key generation/import/export and RFC 9980 ML-DSA, SLH-DSA and ML-KEM support. Its `tests/pqc.rs` includes ML-DSA-65+Ed25519 v6 key fixtures and signed-message generation/verification, positive/negative detached-signature verification, and standalone SLH-DSA detached-signature verification.
+
+This is a more concrete RFC 9980 signature implementation candidate than the current GnuPG release notes, which document `--allow-9980` and ML-KEM encryption support but do not document ML-DSA detached-signature generation/verification. rPGP is a low-level Rust library, not a drop-in GPG CLI replacement; it leaves higher-level OpenPGP semantics to the application.
+
+Important constraints:
+- Composite ML-DSA+Ed25519 retains classical Ed25519. Standalone SLH-DSA is the PQC-only signature option in RFC 9980; benchmark size and performance before selecting it.
+- rPGP's security-status document identifies a known Marvin/side-channel issue in its RSA dependency. Any LORE integration must enforce an explicit algorithm allowlist and reject RSA/legacy algorithms rather than relying on library parse capability.
+- The listed rPGP security audits date from 2024 and predate the RFC 9980 implementation; they are not an independent audit of the PQC feature.
+- rPGP's `deny.toml` still ignores RUSTSEC-2025-0144 for `ml-dsa`, while its current `Cargo.lock` pins `ml-dsa 0.1.3` and the advisory lists `0.1.0-rc.3` and later as patched. This appears to be a stale exception, but must be confirmed by running `cargo deny`/`cargo audit` against the exact release/lockfile.
+- A LORE prototype must test detached-signature generation, verification, wrong-key/artifact failures, downgrade rejection, v6 fingerprints, and independent implementation interoperability. rPGP self-tests alone are not interoperability evidence.
+
+Recommended next step: evaluate rPGP 0.23.1 with the `pqc` feature in a disposable prototype, without changing the accepted signer, production trust registry, or pinned LORE submodule. Keep all key-custody, trust-root, rotation/revocation, rollback, and profile decisions with the owner.
+
+No dependency, key, signature, accepted decision, or release artifact is changed by this research note.
+
+## 9. Limitations
 
 This is a static repository review and standards analysis. No GnuPG command, signature verification, key generation, key import, keyring inspection, private-key operation, CI run, or production signing operation was performed for this note. The referenced private LORE assessment contains separate CI observations; those observations do not substitute for a live verification test on the current public branch.
