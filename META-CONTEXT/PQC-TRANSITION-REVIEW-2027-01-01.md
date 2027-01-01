@@ -1,0 +1,91 @@
+# PQC transition readiness review — author-signature trust path
+
+**Date:** 2027-01-01  
+**Status:** candidate research note; not an accepted LORE decision  
+**Scope:** public LORE draft's OpenPGP author-signature and trusted-signer path  
+**Related private work:** the private `lore` repository's `WORKBENCH/PQC-TRANSITION-2026-12-30/ASSESSMENT.md`
+
+## 1. Executive finding
+
+The public LORE draft's current author-authentication design is an experimental OpenPGP test harness built around an Ed25519 author key, detached `.asc` signatures, and a trusted-signer registry. It is not a PQC design and must not be described as post-quantum ready.
+
+The current key is an OpenPGP version-4 key with a 160-bit (40-hex-character) fingerprint. The public `TOOLS/lore_verify_author_sig.py` delegates cryptographic verification to the installed `gpg` executable. The repository's own documents label this trust infrastructure experimental/provisional and explicitly call for stronger key custody, rotation, revocation, and multi-party controls.
+
+This note does not propose replacing the accepted identity decision, generating or importing keys, modifying the trusted-signer registry, or re-signing historical artifacts.
+
+## 2. Observed repository state
+
+- `KEYS/steve-gibbons-D9B04B5C.asc` is present and is the public OpenPGP key referenced by `KEYS/README.md`.
+- `KEYS/README.md` identifies the primary key as Ed25519 and gives a 40-hex-character fingerprint. The trusted-signer registry contains 40-hex-character entries and documents a 40-hex format.
+- `DECISION-AUTH-IDENTITY.accepted.md` records the layered Option C design: detached content signatures are the source of truth; signed commits are defense-in-depth; delegation is planned/deferred.
+- `TOOLS/lore_verify_author_sig.py` invokes GnuPG and compares signing-key fingerprints and signer lineage with the registry. Its signer-fingerprint parsing accepts strings of 40 or more hexadecimal characters; the registry loader itself does not enforce a fixed fingerprint length.
+- `.github/workflows/validate.yml` imports public keys if `KEYS/*.asc` exists and invokes the strict author-signature gate.
+- The public repository describes the mechanism as an experimental/provisional test harness, not production trust infrastructure.
+
+These observations describe repository files. They do not establish that the deployed verifier environment supports PQC OpenPGP signatures, that the CI gate has exercised a real signature on every relevant artifact, or that the key is held by the legitimate author.
+
+## 3. Current standards implications
+
+### 3.1 Government migration priorities
+
+The 2026-12-30 USG Follow-Up Joint Statement prioritizes DSA, deprecated IKE DH groups 22/23/24, pairing-based ECC, and prime-field ECC other than P-384/P-521, including P-256 and Ed25519. DSA, the named deprecated DH groups, and pairing-based cryptography are the most urgent immediate-mitigation categories. The ECC category requires accelerated migration.
+
+Ed25519 is therefore a current migration dependency for LORE's author-signature path. P-384/P-521 are interim classical choices, not a post-quantum end state.
+
+### 3.2 OpenPGP version 6 and fingerprints
+
+RFC 9580 defines OpenPGP v4 fingerprints as 160 bits (20 octets / 40 hexadecimal characters) and v6 fingerprints as 256 bits (32 octets / 64 hexadecimal characters).
+
+RFC 9980 defines PQC algorithms and composite signature schemes for OpenPGP. In particular, its composite ML-DSA + EdDSA key and signature packet formats require v6 keys and v6 signatures. RFC 9980 also defines standalone SLH-DSA signature algorithm code points.
+
+Consequences for LORE:
+- A v4-only registry format description is insufficient for future v6 OpenPGP keys.
+- Any verifier, signer registry, artifact schema, key-import path, and test fixture must preserve the full versioned fingerprint and distinguish key version from algorithm.
+- Historical v4 signatures must remain verifiable; no silent rewriting or re-signing of historical evidence is acceptable.
+- A v6 fingerprint is not itself proof of PQC: the actual key algorithm and signature profile must also be checked.
+
+### 3.3 Tooling and protocol fit
+
+The private LORE assessment found that the inspected GnuPG 2.5.25 release notes document ML-DSA signing/verification in `gpgsm` for CMS/S/MIME, but do not document OpenPGP PQC signature creation/verification in `gpg`. RFC 9980's existence therefore does not make the current GnuPG-based detached OpenPGP `.asc` workflow a drop-in PQC implementation.
+
+Do not substitute CMS/`gpgsm` signatures for the current OpenPGP detached-signature contract without an explicit format, interoperability, verifier, and governance decision.
+
+## 4. Required migration work before any PQC claim
+
+1. Establish an interoperable OpenPGP PQC implementation that can create and verify the selected RFC 9980 signature profile across the actual author and CI toolchains.
+2. Determine whether the intended profile is composite ML-DSA + EdDSA or standalone SLH-DSA; assess the residual classical dependency, security level, provider support, and ecosystem compatibility.
+3. Define how v6 fingerprints, key version, algorithm identifiers, signer role, and root lineage are represented in the trusted-signer registry and artifact provenance.
+4. Define key custody, hardware protection, backup/recovery, rotation, revocation, delegation, and multi-party controls independently of the algorithm choice.
+5. Test detached signature creation and verification across independent implementations, including malformed keys, invalid signatures, unknown signers, wrong roles, wrong lineage, altered artifact bytes, and rollback/historical cases.
+6. Establish reproducible CI key distribution and explicit keyring isolation. A registry fingerprint is not public-key material, and ambient user keyrings are not a reproducible trust source.
+7. Preserve all existing historical Ed25519 signatures and validation evidence. Define a coexistence and cutover policy; do not silently re-sign or rewrite old artifacts.
+8. Keep the mechanism marked experimental until the owner accepts a tested architecture and the relevant governance, custody, and operational requirements are satisfied.
+
+## 5. Related repositories and inherited dependency
+
+- Private `steve-gibbons/lore` has a separate PQC assessment and a follow-up CI-observability record. Its current author-signature path also depends on Ed25519 and GnuPG/OpenPGP; its own assessment records unresolved key-distribution and CI-verification questions.
+- `steve-gibbons/ai-perspectives` and `steve-gibbons/ai-perspectives-public` both use a `lore` submodule pointing to `steve-gibbons/lore-draft`. Their README governance explanation describes the detached OpenPGP signature path. Their own transformation pipeline uses SHA-256 for provenance; SHA-256 is not the public-key migration issue identified here.
+- Those deployment repositories currently describe their decision records as proposed and pending author signature. No claim is made that they currently contain accepted signed artifacts requiring an immediate re-sign.
+
+Any public release of a migrated LORE design must be author-governed and coordinated with submodule consumers; this candidate note alone does not authorize publication or submodule updates.
+
+## 6. Owner decisions still required
+
+- Which interoperable OpenPGP PQC signature profile should be evaluated and potentially adopted?
+- Is the current OpenPGP detached-signature container to be retained, or is a separately versioned signature envelope acceptable?
+- What is the target key-custody and recovery model?
+- What coexistence period and historical-verification policy should govern transition?
+- When, if ever, should the public draft and its pinned submodule consumers receive the migration?
+
+## 7. Sources
+
+- USG Follow-Up Joint Statement on Post-Quantum Cryptography (2026-12-30): https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/
+- NIST Cryptographic Algorithm Transitions: https://csrc.nist.gov/Projects/crypto-transitions
+- RFC 9580, OpenPGP (2024): https://www.rfc-editor.org/rfc/rfc9580.html
+- RFC 9980, Post-Quantum Cryptography in OpenPGP (2026): https://www.rfc-editor.org/rfc/rfc9980.html
+- NIST FIPS 204, ML-DSA: https://csrc.nist.gov/pubs/fips/204/final
+- NIST FIPS 205, SLH-DSA: https://csrc.nist.gov/pubs/fips/205/final
+
+## 8. Limitations
+
+This is a static repository review and standards analysis. No GnuPG command, signature verification, key generation, key import, keyring inspection, private-key operation, CI run, or production signing operation was performed for this note. The referenced private LORE assessment contains separate CI observations; those observations do not substitute for a live verification test on the current public branch.
