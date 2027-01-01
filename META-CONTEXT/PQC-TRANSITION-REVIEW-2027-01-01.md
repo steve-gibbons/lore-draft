@@ -128,6 +128,8 @@ Build/runtime constraints:
 
 **Assessment:** RNP is the first CLI candidate to prototype because it most closely matches LORE's current GPG subprocess model and includes algorithm-policy reporting. Test standalone SLH-DSA as the PQC-only option; evaluate ML-DSA+Ed25519 only if the owner accepts a hybrid profile. Keep rPGP 0.23.1 as a Rust-library alternative if RNP packaging or prerelease status is unacceptable. No implementation is selected.
 
+**RNP upstream references:** [0.19.0-rc.2 prerelease](https://github.com/rnpgp/rnp/releases/tag/v0.19.0-rc.2) (the latest stable release remains [v0.18.1](https://github.com/rnpgp/rnp/releases/tag/v0.18.1)) · [RNP 0.19 feature overview](https://www.rnpgp.org/blog/2026-12-11-rnp-openpgp-for-everyone/) · [RNP CLI manual](https://github.com/rnpgp/rnp/blob/main/src/rnp/rnp.1.adoc) · [key-management manual](https://github.com/rnpgp/rnp/blob/main/src/rnpkeys/rnpkeys.1.adoc) · [security profile](https://github.com/rnpgp/rnp/blob/main/docs/security.adoc) · [crypto-backend requirements](https://github.com/rnpgp/rnp/blob/main/docs/crypto-backends.adoc) · [RNP security and release signing](https://www.rnpgp.org/security/).
+
 ## 9. Limitations
 
 This is a static repository review and standards analysis. No GnuPG command, signature verification, key generation, key import, keyring inspection, private-key operation, CI run, or production signing operation was performed for this note. The referenced private LORE assessment contains separate CI observations; those observations do not substitute for a live verification test on the current public branch.
