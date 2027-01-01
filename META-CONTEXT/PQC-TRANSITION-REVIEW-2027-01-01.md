@@ -38,6 +38,8 @@ RFC 9580 defines OpenPGP v4 fingerprints as 160 bits (20 octets / 40 hexadecimal
 
 RFC 9980 defines PQC algorithms and composite signature schemes for OpenPGP. In particular, its composite ML-DSA + EdDSA key and signature packet formats require v6 keys and v6 signatures. RFC 9980 also defines standalone SLH-DSA signature algorithm code points.
 
+The distinction between **hybrid** and **PQC-only** matters. RFC 9980's ML-DSA+EdDSA composite requires both component signatures to validate; the EdDSA component remains classical (Ed25519 or Ed448). It is therefore a hybrid/transition signature, not a PQC-only signature. RFC 9980's standalone SLH-DSA signature option does not retain an ECC signature component, but has materially larger signatures and slower signing. For encryption/key establishment, RFC 9980 similarly defines ML-KEM+X25519 and ML-KEM+X448 composite KEMs; those retain classical ECC components. X25519 is not named in the USG statement's examples, but should be assessed under its broad ECC transition language and protocol-specific guidance. Do not describe either composite as eliminating the classical ECC dependency.
+
 Consequences for LORE:
 - A v4-only registry format description is insufficient for future v6 OpenPGP keys.
 - Any verifier, signer registry, artifact schema, key-import path, and test fixture must preserve the full versioned fingerprint and distinguish key version from algorithm.
@@ -53,7 +55,8 @@ Do not substitute CMS/`gpgsm` signatures for the current OpenPGP detached-signat
 ## 4. Required migration work before any PQC claim
 
 1. Establish an interoperable OpenPGP PQC implementation that can create and verify the selected RFC 9980 signature profile across the actual author and CI toolchains.
-2. Determine whether the intended profile is composite ML-DSA + EdDSA or standalone SLH-DSA; assess the residual classical dependency, security level, provider support, and ecosystem compatibility.
+2. Determine whether the intended signature profile is composite ML-DSA + EdDSA (hybrid, retaining a classical ECC signature) or standalone SLH-DSA (PQC-only signature); assess NIST transition implications, security level, provider support, signature size/performance, and ecosystem compatibility.
+3. For any OpenPGP encryption use, separately evaluate RFC 9980's ML-KEM+X25519 / ML-KEM+X448 hybrid KEMs and their residual classical ECC dependency; do not assume they satisfy a PQC-only end state.
 3. Define how v6 fingerprints, key version, algorithm identifiers, signer role, and root lineage are represented in the trusted-signer registry and artifact provenance.
 4. Define key custody, hardware protection, backup/recovery, rotation, revocation, delegation, and multi-party controls independently of the algorithm choice.
 5. Test detached signature creation and verification across independent implementations, including malformed keys, invalid signatures, unknown signers, wrong roles, wrong lineage, altered artifact bytes, and rollback/historical cases.
