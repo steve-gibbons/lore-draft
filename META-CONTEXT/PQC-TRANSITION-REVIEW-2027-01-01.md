@@ -108,6 +108,8 @@ Recommended next step: evaluate rPGP 0.23.1 with the `pqc` feature in a disposab
 
 No dependency, key, signature, accepted decision, or release artifact is changed by this research note.
 
+**Upstream references:** [rPGP repository](https://github.com/rpgp/rpgp) · [RFC 9980 implementation overview](https://github.com/rpgp/rpgp/blob/main/docs/openpgp.md) · [implementation status](https://github.com/rpgp/rpgp/blob/main/docs/IMPL_STATUS.md) · [PQC tests](https://github.com/rpgp/rpgp/blob/main/tests/pqc.rs) · [security status](https://github.com/rpgp/rpgp/blob/main/docs/SECURITY_STATUS.md) · [Cargo.lock](https://github.com/rpgp/rpgp/blob/main/Cargo.lock) · [RustSec RUSTSEC-2025-0144](https://rustsec.org/advisories/RUSTSEC-2025-0144.html) · [GnuPG 2.5.25 release notes](https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html).
+
 ## 9. Limitations
 
 This is a static repository review and standards analysis. No GnuPG command, signature verification, key generation, key import, keyring inspection, private-key operation, CI run, or production signing operation was performed for this note. The referenced private LORE assessment contains separate CI observations; those observations do not substitute for a live verification test on the current public branch.
