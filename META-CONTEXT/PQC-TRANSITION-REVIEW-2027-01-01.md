@@ -110,6 +110,24 @@ No dependency, key, signature, accepted decision, or release artifact is changed
 
 **Upstream references:** [rPGP repository](https://github.com/rpgp/rpgp) · [RFC 9980 implementation overview](https://github.com/rpgp/rpgp/blob/main/docs/openpgp.md) · [implementation status](https://github.com/rpgp/rpgp/blob/main/docs/IMPL_STATUS.md) · [PQC tests](https://github.com/rpgp/rpgp/blob/main/tests/pqc.rs) · [security status](https://github.com/rpgp/rpgp/blob/main/docs/SECURITY_STATUS.md) · [Cargo.lock](https://github.com/rpgp/rpgp/blob/main/Cargo.lock) · [RustSec RUSTSEC-2025-0144](https://rustsec.org/advisories/RUSTSEC-2025-0144.html) · [GnuPG 2.5.25 release notes](https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html).
 
+### RNP 0.19.0-rc.2 — CLI-first candidate
+
+RNP is a second, and potentially more direct, candidate for LORE because it provides both an OpenPGP CLI and a library. The upstream RNP 0.19.0-rc.2 prerelease (2026-12-24) implements RFC 9580 v6 and RFC 9980 ML-KEM, ML-DSA and SLH-DSA, enabled by default when the crypto backend supports them.
+
+Relevant capabilities documented upstream:
+- `rnp --sign --detach --armor` creates detached ASCII-armored signatures; `rnp --verify` verifies detached `.sig` or `.asc` files with an explicit `--source`.
+- `rnpkeys --generate-key --alg SLH-DSA-SHAKE-128s` can generate a standalone SLH-DSA v6 signing key. It also supports the RFC 9980 composite ML-DSA algorithms.
+- `rnp --capabilities` reports algorithm availability, backend/build gates, and policy status; `rnp --explain-policy` explains action-specific decisions; `rnpkeys --audit` audits keyrings.
+- The security profile is action-aware: signing, verifying, encryption, decryption and key generation can have different rules. The project documents legacy SHA-1 signatures as insecure for new signing while preserving verification of existing data.
+- RNP supports GnuPG-style keyring layouts and documents a dual detached-signature release workflow, producing classical `.asc` and PQ `.pq.asc` signatures.
+
+Build/runtime constraints:
+- PQC requires Botan 3.10+ or OpenSSL 3.5+; `ENABLE_PQC=Auto` turns it on when the backend exposes the required algorithms.
+- The current PQC-capable release is still a **prerelease**: v0.19.0-rc.2. GitHub's latest stable release remains v0.18.1, which predates RFC 9980 support. Do not treat the prerelease as production-ready without target-platform testing and owner approval.
+- The 0.19.0-rc.2 release line needs testing against LORE's exact detached-signature contract, keyring format, CI platform and historical Ed25519 artifacts. Do not assume command-line similarity makes it a drop-in replacement.
+
+**Assessment:** RNP is the first CLI candidate to prototype because it most closely matches LORE's current GPG subprocess model and includes algorithm-policy reporting. Test standalone SLH-DSA as the PQC-only option; evaluate ML-DSA+Ed25519 only if the owner accepts a hybrid profile. Keep rPGP 0.23.1 as a Rust-library alternative if RNP packaging or prerelease status is unacceptable. No implementation is selected.
+
 ## 9. Limitations
 
 This is a static repository review and standards analysis. No GnuPG command, signature verification, key generation, key import, keyring inspection, private-key operation, CI run, or production signing operation was performed for this note. The referenced private LORE assessment contains separate CI observations; those observations do not substitute for a live verification test on the current public branch.
